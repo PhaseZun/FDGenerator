@@ -1,0 +1,9 @@
+[submodule "FDGenerator_Frontend"]
+	path = FDGenerator_Frontend
+	url = https://github.com/PhaseZun/FDGenerator_Frontend.git
+[submodule "FDGenerator_DotnetBackend"]
+	path = FDGenerator_DotnetBackend
+	url = https://github.com/PhaseZun/FDGenerator_DotnetBackend.git
+[submodule "FDGenerator_PostgreConApi"]
+	path = FDGenerator_PostgreConApi
+	url = https://github.com/PhaseZun/FDGenerator_PostgreConApi.git

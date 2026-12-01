@@ -1,15 +1,29 @@
 # FDGenerator
 
-> One-line description of what FDGenerator does. <!-- EDIT: e.g. "Generates fixed deposit schemes/reports through a microservice-based .NET system" -->
-
-A microservice-style application built with **ASP.NET Core**, **C#** and **PostgreSQL**. The system is split into three independently deployable services.
+A microservice-style application built with **ASP.NET Core**, **C#**, **PostgreSQL**, **Redis** and **Docker**. The system is split into three independently deployable services that communicate over REST APIs.
 
 ## Architecture
 
 ```
-Frontend (UI)  -->  .NET Backend (business logic)  -->  Postgres API (data access)  -->  PostgreSQL
+                 ┌──────────────────────────┐
+                 │   Frontend (UI)          │
+                 └────────────┬─────────────┘
+                              │ REST
+                 ┌────────────▼─────────────┐        ┌─────────────┐
+                 │   .NET Backend           │◄──────►│    Redis    │
+                 │   (business logic)       │        │   (cache)   │
+                 └────────────┬─────────────┘        └─────────────┘
+                              │ REST
+                 ┌────────────▼─────────────┐
+                 │   Postgres API           │
+                 │   (data access layer)    │
+                 └────────────┬─────────────┘
+                              │
+                 ┌────────────▼─────────────┐
+                 │   PostgreSQL             │
+                 └──────────────────────────┘
 ```
-<!-- EDIT: adjust if the calls go in a different direction -->
+<!-- EDIT: move the Redis box if it is used by a different service -->
 
 ## Services
 
@@ -21,18 +35,22 @@ Frontend (UI)  -->  .NET Backend (business logic)  -->  Postgres API (data acces
 
 ## Tech Stack
 
-- C#, ASP.NET Core
-- PostgreSQL
-- Redis (caching)
-- Docker
-- REST APIs
-- Git / GitHub
+| Area | Technology |
+|---|---|
+| Language / Framework | C#, ASP.NET Core |
+| Database | PostgreSQL |
+| Caching | Redis |
+| Containers | Docker |
+| Communication | REST APIs |
+| Version control | Git / GitHub (submodules) |
 
 ## Key Features
 
 - <!-- EDIT: feature 1 -->
 - <!-- EDIT: feature 2 -->
 - <!-- EDIT: feature 3 -->
+- Redis caching for frequently requested data <!-- EDIT: say exactly what is cached, e.g. rates or generated reports -->
+- Each service runs in its own Docker container
 
 ## Screenshots
 
@@ -41,20 +59,26 @@ Frontend (UI)  -->  .NET Backend (business logic)  -->  Postgres API (data acces
 ## Getting Started
 
 ### Prerequisites
-- .NET SDK (version used by the projects)
-- PostgreSQL
+- [Docker Desktop](https://www.docker.com/products/docker-desktop/)
+- .NET SDK (only needed to run without Docker)
 
-### Clone everything
+### 1. Clone everything
 ```bash
 git clone --recurse-submodules https://github.com/PhaseZun/FDGenerator.git
 cd FDGenerator
 ```
 
-### Configure
-1. Create the database in PostgreSQL.
-2. Copy `appsettings.Example.json` to `appsettings.Development.json` in each service and set your own connection string and URLs. <!-- EDIT -->
+### 2. Configure
+Copy `appsettings.Example.json` to `appsettings.Development.json` in each service and set your own connection strings and URLs. <!-- EDIT -->
 
-### Run (start in this order)
+### 3. Run with Docker
+```bash
+docker compose up --build
+```
+This starts PostgreSQL, Redis and the three services. <!-- EDIT: only keep this if a docker-compose.yml exists; otherwise add one or describe the docker run commands -->
+
+### Run without Docker
+Start PostgreSQL and Redis locally, then run the services in this order:
 ```bash
 # 1. Postgres API
 cd FDGenerator_PostgreConApi && dotnet run
@@ -65,6 +89,12 @@ cd ../FDGenerator_DotnetBackend && dotnet run
 # 3. Frontend
 cd ../FDGenerator_Frontend && dotnet run
 ```
+
+## What I Learned
+
+- Splitting a system into separate services and connecting them over REST
+- Containerising services with Docker
+- Using Redis to cache data and reduce database load <!-- EDIT: adjust to match your usage -->
 
 ## Author
 

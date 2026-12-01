@@ -23,6 +23,8 @@ Frontend (UI)  -->  .NET Backend (business logic)  -->  Postgres API (data acces
 
 - C#, ASP.NET Core
 - PostgreSQL
+- Redis (caching)
+- Docker
 - REST APIs
 - Git / GitHub
 
